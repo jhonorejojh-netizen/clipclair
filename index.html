@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClipClair - Intelligence vidéo</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #172033;
+  text-align: center;
+}
+header {
+  background: #172b4d;
+  color: white;
+  padding: 25px;
+}
+header h1 { font-size: 32px; }
+main {
+  max-width: 600px;
+  margin: 35px auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 3px 15px #0001;
+}
+button {
+  background: #1769e0;
+  color: white;
+  border: 0;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+  margin: 10px;
+}
+input, select {
+  padding: 12px;
+  margin: 12px;
+  max-width: 90%;
+}
+footer { padding: 25px; color: #667; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎬 ClipClair</h1>
+<p>Comprendre mieux, partager partout.</p>
+</header>
+
+<main>
+<div class="card">
+<h2>Votre vidéo, notre intelligence</h2>
+<p>Importez une vidéo pour préparer son analyse.</p>
+
+<input type="file" id="video" accept="video/*">
+
+<br>
+
+<video id="preview" controls
+style="display:none;width:100%;margin-top:15px;">
+</video>
+
+<h3>Choisissez votre langue</h3>
+<select id="language">
+<option value="fr">Français</option>
+<option value="en">English</option>
+<option value="es">Español</option>
+<option value="pt">Português</option>
+</select>
+
+<br>
+
+<button onclick="analyze()">Analyser ma vidéo</button>
+
+<p id="message">Votre espace vidéo vous attend.</p>
+</div>
+</main>
+
+<footer>
+© 2026 ClipClair - Tous droits réservés.
+</footer>
+
+<script>
+const video = document.getElementById("video");
+const preview = document.getElementById("preview");
+
+video.addEventListener("change", function() {
+  if (this.files[0]) {
+    preview.src = URL.createObjectURL(this.files[0]);
+    preview.style.display = "block";
+    document.getElementById("message").textContent =
+      "Vidéo sélectionnée avec succès.";
+  }
+});
+
+function analyze() {
+  if (!video.files.length) {
+    alert("Veuillez choisir une vidéo.");
+    return;
+  }
+  document.getElementById("message").textContent =
+    "Vidéo prête. Le moteur d'intelligence artificielle sera connecté à la prochaine étape.";
+}
+</script>
+
+</body>
+</html>
