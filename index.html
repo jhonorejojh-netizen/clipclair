@@ -1,114 +1,139 @@
-
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ClipClair - Intelligence vidéo</title>
-<style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f7fb;
-  color: #172033;
-  text-align: center;
-}
-header {
-  background: #172b4d;
-  color: white;
-  padding: 25px;
-}
+&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;title&gt;ClipClair - Intelligence video&lt;/title&gt;
+&lt;style&gt;
+body { margin: 0; font-family: Arial, sans-serif; background: #f4f7fb; color: #172033; text-align: center; }
+header { background: #172b4d; color: white; padding: 25px; }
 header h1 { font-size: 32px; }
-main {
-  max-width: 600px;
-  margin: 35px auto;
-  padding: 20px;
-}
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 16px;
-  box-shadow: 0 3px 15px #0001;
-}
-button {
-  background: #1769e0;
-  color: white;
-  border: 0;
-  padding: 14px 22px;
-  border-radius: 8px;
-  font-size: 16px;
-  margin: 10px;
-}
-input, select {
-  padding: 12px;
-  margin: 12px;
-  max-width: 90%;
-}
+main { max-width: 700px; margin: 35px auto; padding: 20px; }
+.card { background: white; padding: 25px; border-radius: 16px; box-shadow: 0 3px 15px #0001; text-align: left; }
+button { background: #1769e0; color: white; border: 0; padding: 14px 22px; border-radius: 8px; font-size: 16px; margin: 10px 0; cursor: pointer; }
+button:disabled { background: #999; cursor: not-allowed; }
+input[type="file"], select { padding: 12px; margin: 12px 0; max-width: 90%; display: block; }
+#loading { display: none; margin: 15px 0; color: #1769e0; font-weight: bold; }
+#error { display: none; margin: 15px 0; color: #c0392b; background: #fdecea; padding: 12px; border-radius: 8px; }
+#results { display: none; margin-top: 20px; }
+#results h3 { color: #172b4d; margin-bottom: 5px; }
+.result-section { margin-bottom: 18px; }
+.result-content { background: #f9f9f9; padding: 12px; border-radius: 8px; white-space: pre-wrap; word-wrap: break-word; }
 footer { padding: 25px; color: #667; }
-</style>
-</head>
-<body>
-
-<header>
-<h1>🎬 ClipClair</h1>
-<p>Comprendre mieux, partager partout.</p>
-</header>
-
-<main>
-<div class="card">
-<h2>Votre vidéo, notre intelligence</h2>
-<p>Importez une vidéo pour préparer son analyse.</p>
-
-<input type="file" id="video" accept="video/*">
-
-<br>
-
-<video id="preview" controls
-style="display:none;width:100%;margin-top:15px;">
-</video>
-
-<h3>Choisissez votre langue</h3>
-<select id="language">
-<option value="fr">Français</option>
-<option value="en">English</option>
-<option value="es">Español</option>
-<option value="pt">Português</option>
-</select>
-
-<br>
-
-<button onclick="analyze()">Analyser ma vidéo</button>
-
-<p id="message">Votre espace vidéo vous attend.</p>
-</div>
-</main>
-
-<footer>
-© 2026 ClipClair - Tous droits réservés.
-</footer>
-
-<script>
-const video = document.getElementById("video");
-const preview = document.getElementById("preview");
-
-video.addEventListener("change", function() {
-  if (this.files[0]) {
-    preview.src = URL.createObjectURL(this.files[0]);
-    preview.style.display = "block";
-    document.getElementById("message").textContent =
-      "Vidéo sélectionnée avec succès.";
-  }
-});
-
-function analyze() {
-  if (!video.files.length) {
-    alert("Veuillez choisir une vidéo.");
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+&lt;h1&gt;ClipClair&lt;/h1&gt;
+&lt;p&gt;Comprendre mieux, partager partout.&lt;/p&gt;
+&lt;/header&gt;
+&lt;main&gt;
+&lt;div class="card"&gt;
+&lt;h2&gt;Votre video, notre intelligence&lt;/h2&gt;
+&lt;p&gt;Importez une video pour analyser son contenu.&lt;/p&gt;
+&lt;label for="video"&gt;Choisir une video :&lt;/label&gt;
+&lt;input type="file" id="video" accept="video/*"&gt;
+&lt;label for="language"&gt;Choisissez votre langue :&lt;/label&gt;
+&lt;select id="language"&gt;
+&lt;option value="fr"&gt;Francais&lt;/option&gt;
+&lt;option value="en"&gt;English&lt;/option&gt;
+&lt;option value="es"&gt;Espanol&lt;/option&gt;
+&lt;option value="pt"&gt;Portugues&lt;/option&gt;
+&lt;/select&gt;
+&lt;button id="btn-analyze" onclick="analyze()"&gt;Analyser ma video&lt;/button&gt;
+&lt;div id="loading" role="status" aria-live="polite"&gt;Analyse en cours, veuillez patienter...&lt;/div&gt;
+&lt;div id="error" role="alert" aria-live="assertive"&gt;&lt;/div&gt;
+&lt;div id="results"&gt;
+&lt;div class="result-section"&gt;
+&lt;h3&gt;Transcript&lt;/h3&gt;
+&lt;div class="result-content" id="out-transcript"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="result-section"&gt;
+&lt;h3&gt;Resume&lt;/h3&gt;
+&lt;div class="result-content" id="out-summary"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="result-section"&gt;
+&lt;h3&gt;Version simplifiee&lt;/h3&gt;
+&lt;div class="result-content" id="out-simplified"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="result-section"&gt;
+&lt;h3&gt;Traduction&lt;/h3&gt;
+&lt;div class="result-content" id="out-translation"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="result-section"&gt;
+&lt;h3&gt;Langue detectee&lt;/h3&gt;
+&lt;div class="result-content" id="out-language"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p id="message"&gt;Votre espace video vous attend.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/main&gt;
+&lt;footer&gt;
+2026 ClipClair - Tous droits reserves.
+&lt;/footer&gt;
+&lt;script&gt;
+/*
+ * Configuration de l'API backend.
+ * Valeur par defaut pour le developpement local.
+ * En production, remplacez cette URL par l'adresse de votre backend deploye,
+ * par exemple : const API_BASE = "https://mon-backend.exemple.com";
+ */
+const API_BASE = "http://localhost:8000";
+async function analyze() {
+  var fileInput = document.getElementById("video");
+  var languageSelect = document.getElementById("language");
+  var btn = document.getElementById("btn-analyze");
+  var loadingDiv = document.getElementById("loading");
+  var errorDiv = document.getElementById("error");
+  var resultsDiv = document.getElementById("results");
+  var messageP = document.getElementById("message");
+  errorDiv.style.display = "none";
+  resultsDiv.style.display = "none";
+  messageP.style.display = "none";
+  if (!fileInput.files || !fileInput.files.length) {
+    errorDiv.textContent = "Veuillez choisir une video avant de lancer l'analyse.";
+    errorDiv.style.display = "block";
     return;
   }
-  document.getElementById("message").textContent =
-    "Vidéo prête. Le moteur d'intelligence artificielle sera connecté à la prochaine étape.";
+  var targetLanguage = languageSelect.value;
+  var formData = new FormData();
+  formData.append("file", fileInput.files[0]);
+  btn.disabled = true;
+  loadingDiv.style.display = "block";
+  try {
+    var url = API_BASE + "/api/analyze?target_language=" + encodeURIComponent(targetLanguage);
+    var response = await fetch(url, {
+      method: "POST",
+      body: formData
+    });
+    if (!response.ok) {
+      var errData = null;
+      try { errData = await response.json(); } catch (e) {}
+      var errMsg = "Erreur HTTP " + response.status;
+      if (errData) {
+        if (errData.detail) {
+          errMsg = errData.detail;
+        }
+      }
+      throw new Error(errMsg);
+    }
+    var data = await response.json();
+    document.getElementById("out-transcript").textContent = data.transcript || "-";
+    document.getElementById("out-summary").textContent = data.summary || "-";
+    document.getElementById("out-simplified").textContent = data.simplified || "-";
+    document.getElementById("out-translation").textContent = data.translation || "-";
+    document.getElementById("out-language").textContent = data.detected_language || "-";
+    resultsDiv.style.display = "block";
+    messageP.textContent = "Analyse terminee avec success.";
+    messageP.style.display = "block";
+  } catch (err) {
+    errorDiv.textContent = "Erreur : " + err.message;
+    errorDiv.style.display = "block";
+  } finally {
+    btn.disabled = false;
+    loadingDiv.style.display = "none";
+  }
 }
-</script>
-
-</body>
-</html>
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
