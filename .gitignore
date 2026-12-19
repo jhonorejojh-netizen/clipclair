@@ -1,0 +1,81 @@
+# Byte-code / compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Environments
+.env
+.env.local
+.env.production
+.env.staging
+.venv
+venv/
+ENV/
+env/
+
+# Flask / FastAPI instance folder
+instance/
+
+# Editors / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Caches
+*.log
+*.pot
+
+# Models / downloaded data
+models/
+*.bin
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+
+# Keys and certificates
+*.pem
+*.key
+*.crt
+*.cert
+*.p12
+*.pfx
+serviceAccountKey*.json
+firebase-key*.json
+secrets/
+*.secret
